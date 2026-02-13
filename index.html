@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Dear Girl | Steph</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+    :root {
+        --primary-pink: #ff4d6d;
+        --dark-pink: #ff1e4d;
+        --card-bg: rgba(15, 0, 5, 0.65); 
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(-45deg, #ee9ca7, #ff9a9e, #fad0c4, #2d1b1e);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: white;
+    }
+
+    @keyframes gradientBG {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    .container {
+        background: var(--card-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        padding: 30px;
+        border-radius: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        max-width: 450px;
+        width: 85%;
+        text-align: center;
+        z-index: 10;
+        position: relative;
+    }
+
+    h1 {
+        font-family: 'Dancing Script', cursive;
+        font-size: 2.5rem;
+        margin: 5px 0;
+        color: #ffffff;
+    }
+
+    .girl-text {
+        font-family: 'Dancing Script', cursive;
+        font-size: 2.2rem;
+        color: #ff8fa3;
+        margin-bottom: 10px;
+        text-shadow: 0 0 10px rgba(255, 143, 163, 0.5);
+    }
+
+    #message {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin: 15px 0;
+        min-height: 80px;
+        color: #f8f9fa;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    }
+
+    .btn-main {
+        padding: 12px 30px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 50px;
+        background: var(--primary-pink);
+        color: white;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.3s;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .btn-main:hover {
+        background: var(--dark-pink);
+        transform: scale(1.05);
+    }
+
+    #yesBtn { animation: pulse 1.5s infinite; }
+
+    @keyframes pulse {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7); }
+        70% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(255, 77, 109, 0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+    }
+
+    #noBtn {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.2);
+        font-size: 0.8rem;
+    }
+
+    .main-gif {
+        width: 100%;
+        max-width: 180px;
+        border-radius: 20px;
+        margin-top: 15px;
+        border: 2px solid rgba(255,255,255,0.2);
+    }
+
+    .signature {
+        margin-top: 20px;
+        font-family: 'Dancing Script', cursive;
+        font-size: 1.6rem;
+        color: #ffb3c1;
+    }
+
+    /* Heart Volume Slider */
+    .music-controls {
+        position: absolute;
+        top: -45px;
+        right: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    #volumeSlider {
+        -webkit-appearance: none;
+        width: 80px;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 5px;
+        outline: none;
+    }
+
+    #volumeSlider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="red"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') no-repeat center;
+        cursor: pointer;
+    }
+
+    /* Floating Hearts */
+    .heart {
+        position: absolute;
+        pointer-events: none;
+        z-index: 1;
+        animation: floatUp linear infinite;
+        filter: drop-shadow(0 0 5px rgba(255, 20, 147, 0.4));
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+        10% { opacity: 1; }
+        to { transform: translateY(-15vh) rotate(360deg); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainCard">
+    <div class="music-controls">
+        <span style="font-size: 1.2rem;">❤️</span>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.5">
+    </div>
+
+    <h1>Happy Valentine's Day</h1>
+    <div class="girl-text">For My Dear Girl Steph 💖</div>
+
+    <button id="startBtn" class="btn-main" onclick="startExperience()">Tap to Open ❤️</button>
+
+    <div id="content" style="display:none;">
+        <div id="message"></div>
+        
+        <div id="proposal" style="visibility:hidden;">
+            <p style="font-weight: 600; font-size: 1.2rem; margin-bottom: 15px;">Will you be mine forever?</p>
+            <button id="yesBtn" class="btn-main" onclick="celebrate()">YES! 😍</button>
+            <button id="noBtn" class="btn-main">No 😢</button>
+        </div>
+
+        <img id="mainGif" class="main-gif" src="https://media.tenor.com/aN5uzT92EMcAAAAj/milk-and-mocha.gif">
+        
+        <div id="countdown" style="margin-top: 15px; font-size: 0.85rem; color: #ffb3c1;"></div>
+        
+        <div class="signature">With Love, MACXT3R</div>
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="https://files.catbox.moe/2wtpw1.mp3" type="audio/mp3">
+</audio>
+
+<script>
+    const messageText = "Steph, you are my favorite notification, my safest place, and my greatest blessing. Life is so much more beautiful with you by my side. I fall for you more every single day... ✨";
+    let charIndex = 0;
+    const bgMusic = document.getElementById("bgMusic");
+
+    function startExperience() {
+        document.getElementById("startBtn").style.display = "none";
+        document.getElementById("content").style.display = "block";
+        bgMusic.play();
+        bgMusic.volume = 0.5;
+        typeEffect();
+        updateCountdown();
+    }
+
+    document.getElementById("volumeSlider").addEventListener("input", (e) => {
+        bgMusic.volume = e.target.value;
+    });
+
+    function typeEffect() {
+        if (charIndex < messageText.length) {
+            document.getElementById("message").innerHTML += messageText.charAt(charIndex);
+            charIndex++;
+            setTimeout(typeEffect, 50);
+        } else {
+            document.getElementById("proposal").style.visibility = "visible";
+        }
+    }
+
+    function celebrate() {
+        confetti({
+            particleCount: 250,
+            spread: 100,
+            origin: { y: 0.6 },
+            colors: ['#ff4d6d', '#ffffff', '#ff1e4d']
+        });
+
+        document.getElementById("mainGif").src = "https://media.tenor.com/aN5uzT92EMcAAAAj/milk-and-mocha.gif";
+
+        setTimeout(() => {
+            alert("💖 SHE SAID YES! 💖\n\nI love you forever, Steph!");
+        }, 500);
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        const heartTypes = ["❤️", "💖", "💗", "💓", "💕"];
+        heart.innerHTML = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+        heart.style.animationDuration = (Math.random() * 4 + 3) + "s";
+        heart.style.zIndex = Math.random() > 0.5 ? "11" : "1"; 
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 200);
+
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.position = "fixed";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    function updateCountdown() {
+        const anniversary = new Date("2021-12-01"); 
+        const now = new Date();
+        const diff = now - anniversary;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById("countdown").innerHTML = "Sharing <b>" + days + "</b> beautiful days with you.";
+    }
+</script>
+
+</body>
+</html>
